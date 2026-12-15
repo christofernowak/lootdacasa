@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot da Casa | Decoração Geek</title>
+<meta name="description" content="Achados geek para sua casa: luminárias, setup e quarto gamer. Um loot novo todo dia.">
+<meta property="og:title" content="Loot da Casa | Decoração Geek">
+<meta property="og:description" content="Achados geek para sua casa. Um loot novo todo dia.">
+<meta property="og:image" content="img/logo.jpg">
+<link rel="icon" href="img/logo.jpg">
+<style>
+:root{--bg:#2A0A4A;--card:#3B1470;--cyan:#00E5FF;--gold:#FFC53D;--pink:#FF5C8A;--text:#fff;--muted:#D9CFF2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(var(--cyan) 1.5px,transparent 1.6px),radial-gradient(var(--gold) 1.5px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;opacity:.14;pointer-events:none}
+header{text-align:center;padding:36px 20px 8px;position:relative}
+header img{width:104px;height:104px;border-radius:50%;border:3px solid var(--cyan)}
+h1{font-size:2rem;margin:14px 0 6px;color:var(--gold)}
+.sub{color:var(--muted);max-width:520px;margin:0 auto}
+.insta{display:inline-block;margin-top:16px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:22px 16px 4px;position:relative}
+.filters button{background:transparent;color:var(--muted);border:1.5px solid var(--cyan);border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer}
+.filters button.active{background:var(--cyan);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:24px 20px 40px;position:relative}
+.card{background:var(--card);border:2px solid rgba(0,229,255,.45);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--bg);font-weight:800;font-size:.78rem;padding:4px 12px;border-radius:999px}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:var(--cyan);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.name{font-size:1.05rem;font-weight:700;line-height:1.3}
+.price{color:var(--gold);font-weight:800;font-size:1.15rem}
+.btn{margin-top:auto;text-align:center;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:800;padding:12px;border-radius:12px}
+.btn:hover{filter:brightness(1.07)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px;position:relative;max-width:640px;margin:0 auto}
+footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.jpg" alt="Loot da Casa">
+  <h1>Loot da Casa</h1>
+  <p class="sub">Achados geek para sua casa 🎮🏠 Luminárias, setup e quarto gamer. Um loot novo todo dia!</p>
+  <a class="insta" href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">Segue no Instagram @lootdacasa</a>
+</header>
+<nav class="filters" id="filters"></nav>
+<main class="grid" id="grid"></main>
+<footer>
+  <p>#publi — Os links desta página são links de afiliado da Shopee: se você comprar por eles, recebo uma comissão, sem custo extra para você. Preços conferidos na data de cada achado e podem mudar na loja.</p>
+  <p style="margin-top:10px">Feito com ♥ pelo <a href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">@lootdacasa</a></p>
+</footer>
+<script>
+let products=[],filter='Todos';
+fetch('products.json').then(r=>r.json()).then(data=>{products=data;renderFilters();render();});
+function renderFilters(){
+  const cats=['Todos',...new Set(products.map(p=>p.category))];
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+}
+function setFilter(c){filter=c;renderFilters();render();}
+function render(){
+  const list=products.filter(p=>filter==='Todos'||p.category===filter);
+  document.getElementById('grid').innerHTML=list.map(p=>`
+    <article class="card">
+      <div class="img"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div>
+      <div class="body">
+        <span class="cat">${p.category}</span>
+        <span class="name">${p.name}</span>
+        <span class="price">${p.price}</span>
+        <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
+      </div>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
