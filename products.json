@@ -1,12 +1,23 @@
 [
   {
+    "category": "Setup",
+    "date": "2026-12-15",
+    "image": "img/suporte-headset-rgb.jpg",
+    "link": "https://s.shopee.com.br/3B9mg8fvza",
+    "name": "Suporte de headset gamer RGB com hub USB 3.0",
+    "price": "R$ 104,50 no Pix c/ cupom",
+    "tag": "NOVO",
+    "price_num": 104.5,
+    "rating": 4.9,
+    "reviews": 268
+  },
+  {
     "category": "Luminárias",
     "date": "2026-12-14",
     "image": "img/luminaria-controle.jpg",
     "link": "https://s.shopee.com.br/4B2IGzVRwn",
     "name": "Luminária LED controle de videogame personalizável",
     "price": "a partir de R$ 62,97",
-    "tag": "NOVO",
     "price_num": 62.97,
     "old_price": 75.97,
     "rating": 4.9,
