@@ -51,7 +51,7 @@ h2.sec{margin:34px 0 4px;color:var(--gold);font-size:1.35rem}
 .btn:hover{filter:brightness(1.07)}
 .row{display:flex;gap:8px;margin-top:auto}
 .row .btn{flex:1}
-.share{background:#25D366;color:#06351A;flex:0 0 52px;font-size:1.15rem}
+.share{background:#25D366;color:#06351A;flex:0 0 52px;display:flex;align-items:center;justify-content:center}
 .add{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan);flex:0 0 52px}
 .add.on{background:var(--cyan);color:var(--bg)}
 .panel{background:#1D0636;border:2px solid rgba(0,229,255,.4);border-radius:18px;padding:22px;margin:18px 0}
@@ -142,23 +142,22 @@ let setup=JSON.parse(localStorage.getItem('lootSetup')||'[]');
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 fetch('products.json').then(r=>r.json()).then(data=>{products=data;renderFilters();render();setupUI();});
 function renderFilters(){
-  const cats=['Todos',...new Set(products.map(p=>p.category)),'Favoritos'];
-  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c==='Favoritos'?'♥ Favoritos':c}</button>`).join('');
+  const cats=['Todos',...new Set(products.map(p=>p.category))];
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
 }
 function setFilter(c){filter=c;renderFilters();render();}
 function discount(p){return p.old_price?Math.round((1-p.price_num/p.old_price)*100):0;}
 function card(p){
   const i=products.indexOf(p),d=discount(p);
   return `<article class="card">
-    <div class="img" onclick="openDlg(${i})"><img src="${p.image}" alt="${p.name}" loading="lazy">
-    ${p.tag?`<span class="tag">${p.tag}</span>`:''}${d?`<span class="off">-${d}%</span>`:''}
-    <button class="fav" onclick="event.stopPropagation();toggleFav(${i})" title="Favoritar">${favs.includes(p.name)?'♥':'♡'}</button></div>
+    <div class="img"><img src="${p.image}" alt="${p.name}" loading="lazy">
+    ${p.tag?`<span class="tag">${p.tag}</span>`:''}${d?`<span class="off">-${d}%</span>`:''}</div>
     <div class="body"><span class="cat">${p.category}</span><span class="name">${p.name}</span>
     ${p.rating?`<span class="rate">★ ${String(p.rating).replace('.',',')} · ${p.reviews} avaliações</span>`:''}
     <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}</span>
     <div class="row">
       <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
-      <button class="btn share" title="Compartilhar no WhatsApp" onclick="share(${i})">↗</button>
+      <button class="btn share" title="Compartilhar no WhatsApp" onclick="share(${i})"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
       <button class="btn add ${setup.includes(p.name)?'on':''}" title="Adicionar ao meu setup" onclick="toggleSetup(${i})">${setup.includes(p.name)?'✓':'+'}</button>
     </div></div></article>`;
 }
@@ -167,7 +166,7 @@ function render(){
   const max=+document.getElementById('priceFilter').value;
   const sort=document.getElementById('sort').value;
   let list=products.filter(p=>
-    (filter==='Todos'||(filter==='Favoritos'?favs.includes(p.name):p.category===filter))&&
+    (filter==='Todos'||p.category===filter)&&
     (!max||p.price_num<=max)&&
     (!q||(p.name+' '+p.category).toLowerCase().includes(q)));
   if(sort==='cheap')list.sort((a,b)=>a.price_num-b.price_num);
@@ -206,7 +205,7 @@ function openDlg(i){
   <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}${d?` <span style="color:var(--pink)">(-${d}%)</span>`:''}</span>
   <p style="color:var(--muted);font-size:.9rem">Preço conferido em ${p.date.split('-').reverse().join('/')} e pode mudar na loja. Link de afiliado #publi.</p>
   <div class="row"><a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
-  <button class="btn share" onclick="share(${i})">↗</button></div></div>`;
+  <button class="btn share" onclick="share(${i})"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button></div></div>`;
   dlg.showModal();
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
