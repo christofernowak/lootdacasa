@@ -85,7 +85,6 @@ footer a{color:var(--cyan)}
   <a class="insta" href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">Segue no Instagram @lootdacasa</a>
 </header>
 <div class="wrap">
-  <section class="hero" id="hero"></section>
 
   <div class="toolbar">
     <input id="q" type="search" placeholder="Buscar achado... ex: luminária, Zelda" oninput="render()">
@@ -146,15 +145,7 @@ let products=[],filter='Todos';
 let favs=JSON.parse(localStorage.getItem('lootFavs')||'[]');
 let setup=JSON.parse(localStorage.getItem('lootSetup')||'[]');
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
-fetch('products.json').then(r=>r.json()).then(data=>{products=data;hero();renderFilters();render();setupUI();});
-function hero(){
-  const p=products[0];if(!p)return;
-  document.getElementById('hero').innerHTML=`<img src="${p.image}" alt="${p.name}">
-  <div class="info"><span class="kicker">⭐ LOOT DO DIA</span><h2>${p.name}</h2>
-  ${p.rating?`<span class="rate">★ ${String(p.rating).replace('.',',')} · ${p.reviews} avaliações na Shopee</span>`:''}
-  <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}</span>
-  <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a></div>`;
-}
+fetch('products.json').then(r=>r.json()).then(data=>{products=data;renderFilters();render();setupUI();});
 function renderFilters(){
   const cats=['Todos',...new Set(products.map(p=>p.category)),'Favoritos'];
   document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c==='Favoritos'?'♥ Favoritos':c}</button>`).join('');
