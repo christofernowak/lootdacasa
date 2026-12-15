@@ -3,6 +3,13 @@
 Página única com os achados geek do @lootdacasa e links de afiliado da Shopee.
 Sem build: é só HTML + `products.json` + imagens. Cada achado novo entra como um item no topo de `products.json` (com a imagem em `img/`), e a página se atualiza sozinha.
 
+## Visual (versão 2)
+- Mantém a identidade: roxo `#2A0A4A`, ciano `#00E5FF`, dourado `#FFC53D` e rosa `#FF5C8A`, com o logo do baú.
+- Títulos em Pixelify Sans e texto em Geist, as duas hospedadas em `fonts/` (sem depender do Google Fonts).
+- O banner em imagem saiu: o topo agora é HTML (título, botões e o "Loot do dia", que é sempre o primeiro item de `products.json`).
+- As imagens dos achados são os posts do Instagram. Nos cards, o script mede a moldura ciano de cada post e mostra só a foto do produto; o post inteiro aparece na janela de detalhes. Se um item não tiver a moldura (foto crua), ele aparece inteiro, sem recorte. Para forçar isso, use `"full": true` no item.
+- Movimento seguindo as skills de design de [Emil Kowalski](https://github.com/emilkowalski/skills): curvas `ease-out` próprias, uma única entrada no topo, `:active` com `scale(0.97)`, hover só em dispositivos com mouse e nada de movimento para quem prefere menos movimento.
+
 ## Como colocar no ar (escolha uma opção)
 
 > Importante: descompacte o zip primeiro. O `index.html` precisa ficar na **raiz** do site/repositório — não envie a pasta que envolve os arquivos, senão o endereço principal abre vazio. O conteúdo certo na raiz é: `index.html`, `products.json`, `README.md` e a pasta `img`.

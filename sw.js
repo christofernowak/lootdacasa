@@ -1,4 +1,4 @@
-const CACHE = 'lootdacasa-v1';
+const CACHE = 'lootdacasa-v2';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'products.json', 'img/logo.jpg'])));
   self.skipWaiting();
