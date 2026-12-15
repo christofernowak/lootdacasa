@@ -1,1 +1,118 @@
-[{"category":"Luminárias","date":"2026-12-14","image":"img/luminaria-controle.jpg","link":"https://s.shopee.com.br/4B2IGzVRwn","name":"Luminária LED controle de videogame personalizável","price":"a partir de R$ 62,97","tag":"NOVO"},{"category":"Luminárias","date":"2026-12-13","image":"img/luminaria-bloco.jpg","link":"https://s.shopee.com.br/5LEFqTWvxP","name":"Luminária bloco de interrogação","price":"R$ 29,99"},{"category":"Setup","date":"2026-12-13","image":"img/mousepad-gengar.jpg","link":"https://s.shopee.com.br/3LT9iB2S0J","name":"Mousepad Gengar 80x30","price":"R$ 29,90"},{"category":"Setup","date":"2026-12-13","image":"img/suporte-hollow-knight.jpg","link":"https://s.shopee.com.br/3B9jVs35LI","name":"Suporte para controle Hollow Knight","price":"R$ 19,99"},{"category":"Quarto geek","date":"2026-12-13","image":"img/quadro-zelda.jpg","link":"https://s.shopee.com.br/30qJJZ3igH","name":"Quadro placa Zelda 21x30 em MDF","price":"R$ 22,99"},{"category":"Quarto geek","date":"2026-12-13","image":"img/almofada-cartucho.jpg","link":"https://s.shopee.com.br/2qWt7G4M1G","name":"Almofada cartucho Super Nintendo","price":"R$ 29,89"},{"category":"Setup","date":"2026-12-13","image":"img/fita-led.jpg","link":"https://s.shopee.com.br/20xm7jgrVQ","name":"Fita LED RGB 5m com controle","price":"R$ 44,99"},{"category":"Quarto geek","date":"2026-12-13","image":"img/letreiro-playstation.jpg","link":"https://s.shopee.com.br/2BHCK2gEAT","name":"Letreiro PlayStation 3D","price":"R$ 20,99"},{"category":"Quarto geek","date":"2026-12-13","image":"img/tapete-pacman.jpg","link":"https://s.shopee.com.br/2LacWLfapW","name":"Tapete Pac-Man 118x70 cm","price":"R$ 64,90"},{"category":"Presentes","date":"2026-12-13","image":"img/caneca-donkey-kong.jpg","link":"https://s.shopee.com.br/2Vu2ieexUZ","name":"Caneca barril Donkey Kong","price":"R$ 55,90"}]
+[
+  {
+    "category": "Luminárias",
+    "date": "2026-12-14",
+    "image": "img/luminaria-controle.jpg",
+    "link": "https://s.shopee.com.br/4B2IGzVRwn",
+    "name": "Luminária LED controle de videogame personalizável",
+    "price": "a partir de R$ 62,97",
+    "tag": "NOVO",
+    "price_num": 62.97,
+    "old_price": 75.97,
+    "rating": 4.9,
+    "reviews": 135
+  },
+  {
+    "category": "Luminárias",
+    "date": "2026-12-13",
+    "image": "img/luminaria-bloco.jpg",
+    "link": "https://s.shopee.com.br/5LEFqTWvxP",
+    "name": "Luminária bloco de interrogação",
+    "price": "R$ 29,99",
+    "price_num": 29.99,
+    "old_price": 35.0,
+    "rating": 4.9,
+    "reviews": 732
+  },
+  {
+    "category": "Setup",
+    "date": "2026-12-13",
+    "image": "img/mousepad-gengar.jpg",
+    "link": "https://s.shopee.com.br/3LT9iB2S0J",
+    "name": "Mousepad Gengar 80x30",
+    "price": "R$ 29,90",
+    "price_num": 29.9,
+    "old_price": 59.8,
+    "rating": 5.0,
+    "reviews": 5
+  },
+  {
+    "category": "Setup",
+    "date": "2026-12-13",
+    "image": "img/suporte-hollow-knight.jpg",
+    "link": "https://s.shopee.com.br/3B9jVs35LI",
+    "name": "Suporte para controle Hollow Knight",
+    "price": "R$ 19,99",
+    "price_num": 19.99
+  },
+  {
+    "category": "Quarto geek",
+    "date": "2026-12-13",
+    "image": "img/quadro-zelda.jpg",
+    "link": "https://s.shopee.com.br/30qJJZ3igH",
+    "name": "Quadro placa Zelda 21x30 em MDF",
+    "price": "R$ 22,99",
+    "price_num": 22.99,
+    "rating": 5.0,
+    "reviews": 1
+  },
+  {
+    "category": "Quarto geek",
+    "date": "2026-12-13",
+    "image": "img/almofada-cartucho.jpg",
+    "link": "https://s.shopee.com.br/2qWt7G4M1G",
+    "name": "Almofada cartucho Super Nintendo",
+    "price": "R$ 29,89",
+    "price_num": 29.89,
+    "old_price": 49.9,
+    "rating": 5.0,
+    "reviews": 678
+  },
+  {
+    "category": "Setup",
+    "date": "2026-12-13",
+    "image": "img/fita-led.jpg",
+    "link": "https://s.shopee.com.br/20xm7jgrVQ",
+    "name": "Fita LED RGB 5m com controle",
+    "price": "R$ 44,99",
+    "price_num": 44.99,
+    "old_price": 99.0,
+    "rating": 4.9,
+    "reviews": 2300
+  },
+  {
+    "category": "Quarto geek",
+    "date": "2026-12-13",
+    "image": "img/letreiro-playstation.jpg",
+    "link": "https://s.shopee.com.br/2BHCK2gEAT",
+    "name": "Letreiro PlayStation 3D",
+    "price": "R$ 20,99",
+    "price_num": 20.99,
+    "old_price": 21.99,
+    "rating": 5.0,
+    "reviews": 1600
+  },
+  {
+    "category": "Quarto geek",
+    "date": "2026-12-13",
+    "image": "img/tapete-pacman.jpg",
+    "link": "https://s.shopee.com.br/2LacWLfapW",
+    "name": "Tapete Pac-Man 118x70 cm",
+    "price": "R$ 64,90",
+    "price_num": 64.9,
+    "old_price": 99.9,
+    "rating": 5.0,
+    "reviews": 13
+  },
+  {
+    "category": "Presentes",
+    "date": "2026-12-13",
+    "image": "img/caneca-donkey-kong.jpg",
+    "link": "https://s.shopee.com.br/2Vu2ieexUZ",
+    "name": "Caneca barril Donkey Kong",
+    "price": "R$ 55,90",
+    "price_num": 55.9,
+    "rating": 4.9,
+    "reviews": 36
+  }
+]
