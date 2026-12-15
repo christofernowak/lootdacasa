@@ -16,7 +16,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(var(--cyan) 1.5px,transparent 1.6px),radial-gradient(var(--gold) 1.5px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;opacity:.14;pointer-events:none}
-header{text-align:center;padding:34px 20px 6px;position:relative}
+header.banner{max-width:1100px;margin:22px auto 0;padding:0 20px;position:relative}header.banner img{width:100%;border-radius:20px;border:2px solid rgba(0,229,255,.5);display:block}
 header img{width:104px;height:104px;border-radius:50%;border:3px solid var(--cyan)}
 h1{font-size:2rem;margin:14px 0 6px;color:var(--gold)}
 .sub{color:var(--muted);max-width:540px;margin:0 auto}
@@ -78,12 +78,7 @@ footer a{color:var(--cyan)}
 </style>
 </head>
 <body>
-<header>
-  <img src="img/logo.jpg" alt="Loot da Casa">
-  <h1>Loot da Casa</h1>
-  <p class="sub">Achados geek para sua casa 🎮🏠 Luminárias, setup e quarto gamer. Um loot novo todo dia!</p>
-  <a class="insta" href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">Segue no Instagram @lootdacasa</a>
-</header>
+<header class="banner"><a href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener"><img src="img/banner.png" alt="Loot da Casa — Achados geek para sua casa. Um loot novo todo dia."></a></header>
 <div class="wrap">
 
   <div class="toolbar">
