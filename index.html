@@ -3,38 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loot da Casa | Decoração Geek</title>
-<meta name="description" content="Achados geek para sua casa: luminárias, setup e quarto gamer. Um loot novo todo dia.">
+<title>Loot da Casa | Achados Geek e Decoração Gamer</title>
+<meta name="description" content="Achados geek para sua casa: luminárias, setup gamer, quarto geek e presentes até R$ 50. Um loot novo todo dia, com link direto para a Shopee.">
 <meta property="og:title" content="Loot da Casa | Decoração Geek">
 <meta property="og:description" content="Achados geek para sua casa. Um loot novo todo dia.">
 <meta property="og:image" content="img/logo.jpg">
 <link rel="icon" href="img/logo.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A0A4A">
 <style>
 :root{--bg:#2A0A4A;--card:#3B1470;--cyan:#00E5FF;--gold:#FFC53D;--pink:#FF5C8A;--text:#fff;--muted:#D9CFF2}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(var(--cyan) 1.5px,transparent 1.6px),radial-gradient(var(--gold) 1.5px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;opacity:.14;pointer-events:none}
-header{text-align:center;padding:36px 20px 8px;position:relative}
+header{text-align:center;padding:34px 20px 6px;position:relative}
 header img{width:104px;height:104px;border-radius:50%;border:3px solid var(--cyan)}
 h1{font-size:2rem;margin:14px 0 6px;color:var(--gold)}
-.sub{color:var(--muted);max-width:520px;margin:0 auto}
+.sub{color:var(--muted);max-width:540px;margin:0 auto}
 .insta{display:inline-block;margin-top:16px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:22px 16px 4px;position:relative}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative}
+.hero{margin:26px auto 6px;background:linear-gradient(135deg,#4A1B8F,#2A0A4A);border:2px solid var(--gold);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.hero img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.hero .info{padding:24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:.8rem}
+.hero h2{font-size:1.5rem;line-height:1.25}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:22px 0 4px}
+.toolbar input,.toolbar select{background:#1D0636;color:#fff;border:1.5px solid var(--cyan);border-radius:999px;padding:10px 18px;font-size:1rem;outline:none}
+.toolbar input{min-width:min(320px,80vw)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 0 2px}
 .filters button{background:transparent;color:var(--muted);border:1.5px solid var(--cyan);border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer}
 .filters button.active{background:var(--cyan);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:24px 20px 40px;position:relative}
+h2.sec{margin:34px 0 4px;color:var(--gold);font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:18px 0 8px}
 .card{background:var(--card);border:2px solid rgba(0,229,255,.45);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.card .img{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--bg);font-weight:800;font-size:.78rem;padding:4px 12px;border-radius:999px}
-.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.off{position:absolute;top:12px;right:12px;background:var(--pink);color:#fff;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px}
+.fav{position:absolute;bottom:12px;right:12px;background:rgba(29,6,54,.85);border:none;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+.body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
 .cat{color:var(--cyan);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .name{font-size:1.05rem;font-weight:700;line-height:1.3}
-.price{color:var(--gold);font-weight:800;font-size:1.15rem}
-.btn{margin-top:auto;text-align:center;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:800;padding:12px;border-radius:12px}
+.rate{color:var(--muted);font-size:.88rem}
+.price{color:var(--gold);font-weight:800;font-size:1.2rem}
+.old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:.95rem;margin-right:8px}
+.btn{display:block;text-align:center;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:800;padding:12px;border-radius:12px;border:none;cursor:pointer;font-size:1rem}
 .btn:hover{filter:brightness(1.07)}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px;position:relative;max-width:640px;margin:0 auto}
+.row{display:flex;gap:8px;margin-top:auto}
+.row .btn{flex:1}
+.share{background:#25D366;color:#06351A;flex:0 0 52px;font-size:1.15rem}
+.add{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan);flex:0 0 52px}
+.add.on{background:var(--cyan);color:var(--bg)}
+.panel{background:#1D0636;border:2px solid rgba(0,229,255,.4);border-radius:18px;padding:22px;margin:18px 0}
+.panel p{color:var(--muted);margin:8px 0 14px}
+.quizopts{display:flex;gap:8px;flex-wrap:wrap}
+.quizopts button{background:transparent;color:#fff;border:1.5px solid var(--pink);border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+.quizopts button:hover{background:var(--pink)}
+#setupBar{position:sticky;bottom:14px;background:var(--gold);color:var(--bg);border-radius:16px;padding:14px 20px;font-weight:800;display:none;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.45);z-index:5}
+#setupBar button{background:var(--bg);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:16px 0 6px}
+.guide{background:var(--card);border-radius:16px;padding:20px;border:1.5px solid rgba(255,197,61,.5)}
+.guide h3{color:var(--gold);margin-bottom:8px}
+.guide p{color:var(--muted);font-size:.95rem;line-height:1.45}
+.guide button{margin-top:14px}
+dialog{background:var(--card);color:#fff;border:2px solid var(--cyan);border-radius:20px;max-width:420px;width:92vw;padding:0;overflow:hidden}
+dialog::backdrop{background:rgba(10,2,24,.75)}
+dialog img{width:100%;aspect-ratio:4/3;object-fit:cover}
+dialog .body{padding:20px}
+dialog .close{position:absolute;top:10px;right:10px;background:rgba(29,6,54,.85);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 20px 44px;position:relative;max-width:640px;margin:0 auto}
 footer a{color:var(--cyan)}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{min-height:200px;aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -44,33 +84,146 @@ footer a{color:var(--cyan)}
   <p class="sub">Achados geek para sua casa 🎮🏠 Luminárias, setup e quarto gamer. Um loot novo todo dia!</p>
   <a class="insta" href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">Segue no Instagram @lootdacasa</a>
 </header>
-<nav class="filters" id="filters"></nav>
-<main class="grid" id="grid"></main>
+<div class="wrap">
+  <section class="hero" id="hero"></section>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Buscar achado... ex: luminária, Zelda" oninput="render()">
+    <select id="priceFilter" onchange="render()">
+      <option value="0">Qualquer preço</option>
+      <option value="30">Até R$ 30</option>
+      <option value="50">Até R$ 50</option>
+      <option value="100">Até R$ 100</option>
+    </select>
+    <select id="sort" onchange="render()">
+      <option value="new">Mais recentes</option>
+      <option value="cheap">Menor preço</option>
+      <option value="expensive">Maior preço</option>
+      <option value="rated">Melhor avaliados</option>
+      <option value="discount">Maior desconto</option>
+    </select>
+  </div>
+  <nav class="filters" id="filters"></nav>
+
+  <h2 class="sec">🔥 Todos os achados</h2>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty" style="display:none">Nenhum achado com esse filtro. Tenta outro termo ou limpa o preço.</p>
+
+  <h2 class="sec">🎁 Não sabe o que dar de presente?</h2>
+  <section class="panel">
+    <p>Responde rapidinho que eu separo 3 loots certeiros:</p>
+    <div class="quizopts">
+      <button onclick="quiz('setup')">É gamer de PC</button>
+      <button onclick="quiz('quarto')">Ama quarto aconchegante</button>
+      <button onclick="quiz('barato')">Quero gastar pouco</button>
+      <button onclick="quiz('presente')">É para impressionar</button>
+    </div>
+    <div class="grid" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec">🛠️ Monte seu setup</h2>
+  <section class="panel">
+    <p>Toca no botão <strong>+</strong> dos produtos que você quer e vê o total somado aqui embaixo. Depois é só abrir cada link na Shopee.</p>
+    <div id="setupList" style="color:var(--muted)">Nenhum item escolhido ainda.</div>
+  </section>
+
+  <h2 class="sec">📚 Guias rápidos</h2>
+  <section class="guides">
+    <article class="guide"><h3>Setup gamer barato</h3><p>Mousepad grande, suporte de controle, fita LED e letreiro: os 4 itens que mais mudam o visual do setup gastando pouco.</p><button class="btn" onclick="setFilter('Setup')">Ver itens de setup</button></article>
+    <article class="guide"><h3>Presentes geek até R$ 50</h3><p>Luminária bloco de interrogação, almofada cartucho e caneca do DK: presente com cara de colecionador sem estourar o bolso.</p><button class="btn" onclick="document.getElementById('priceFilter').value='50';render();window.scrollTo({top:600,behavior:'smooth'})">Ver até R$ 50</button></article>
+    <article class="guide"><h3>Quarto geek aconchegante</h3><p>Tapete do Pac-Man, quadro do Zelda e luz quente: o trio que transforma qualquer quarto em covil gamer.</p><button class="btn" onclick="setFilter('Quarto geek')">Ver quarto geek</button></article>
+  </section>
+
+  <div id="setupBar"><span id="setupTotal"></span><button onclick="clearSetup()">Limpar</button></div>
+</div>
 <footer>
   <p>#publi — Os links desta página são links de afiliado da Shopee: se você comprar por eles, recebo uma comissão, sem custo extra para você. Preços conferidos na data de cada achado e podem mudar na loja.</p>
   <p style="margin-top:10px">Feito com ♥ pelo <a href="https://www.instagram.com/lootdacasa/" target="_blank" rel="noopener">@lootdacasa</a></p>
 </footer>
+<dialog id="dlg"></dialog>
 <script>
 let products=[],filter='Todos';
-fetch('products.json').then(r=>r.json()).then(data=>{products=data;renderFilters();render();});
+let favs=JSON.parse(localStorage.getItem('lootFavs')||'[]');
+let setup=JSON.parse(localStorage.getItem('lootSetup')||'[]');
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+fetch('products.json').then(r=>r.json()).then(data=>{products=data;hero();renderFilters();render();setupUI();});
+function hero(){
+  const p=products[0];if(!p)return;
+  document.getElementById('hero').innerHTML=`<img src="${p.image}" alt="${p.name}">
+  <div class="info"><span class="kicker">⭐ LOOT DO DIA</span><h2>${p.name}</h2>
+  ${p.rating?`<span class="rate">★ ${String(p.rating).replace('.',',')} · ${p.reviews} avaliações na Shopee</span>`:''}
+  <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}</span>
+  <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a></div>`;
+}
 function renderFilters(){
-  const cats=['Todos',...new Set(products.map(p=>p.category))];
-  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+  const cats=['Todos',...new Set(products.map(p=>p.category)),'Favoritos'];
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c==='Favoritos'?'♥ Favoritos':c}</button>`).join('');
 }
 function setFilter(c){filter=c;renderFilters();render();}
-function render(){
-  const list=products.filter(p=>filter==='Todos'||p.category===filter);
-  document.getElementById('grid').innerHTML=list.map(p=>`
-    <article class="card">
-      <div class="img"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div>
-      <div class="body">
-        <span class="cat">${p.category}</span>
-        <span class="name">${p.name}</span>
-        <span class="price">${p.price}</span>
-        <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
-      </div>
-    </article>`).join('');
+function discount(p){return p.old_price?Math.round((1-p.price_num/p.old_price)*100):0;}
+function card(p){
+  const i=products.indexOf(p),d=discount(p);
+  return `<article class="card">
+    <div class="img" onclick="openDlg(${i})"><img src="${p.image}" alt="${p.name}" loading="lazy">
+    ${p.tag?`<span class="tag">${p.tag}</span>`:''}${d?`<span class="off">-${d}%</span>`:''}
+    <button class="fav" onclick="event.stopPropagation();toggleFav(${i})" title="Favoritar">${favs.includes(p.name)?'♥':'♡'}</button></div>
+    <div class="body"><span class="cat">${p.category}</span><span class="name">${p.name}</span>
+    ${p.rating?`<span class="rate">★ ${String(p.rating).replace('.',',')} · ${p.reviews} avaliações</span>`:''}
+    <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}</span>
+    <div class="row">
+      <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
+      <button class="btn share" title="Compartilhar no WhatsApp" onclick="share(${i})">↗</button>
+      <button class="btn add ${setup.includes(p.name)?'on':''}" title="Adicionar ao meu setup" onclick="toggleSetup(${i})">${setup.includes(p.name)?'✓':'+'}</button>
+    </div></div></article>`;
 }
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const max=+document.getElementById('priceFilter').value;
+  const sort=document.getElementById('sort').value;
+  let list=products.filter(p=>
+    (filter==='Todos'||(filter==='Favoritos'?favs.includes(p.name):p.category===filter))&&
+    (!max||p.price_num<=max)&&
+    (!q||(p.name+' '+p.category).toLowerCase().includes(q)));
+  if(sort==='cheap')list.sort((a,b)=>a.price_num-b.price_num);
+  if(sort==='expensive')list.sort((a,b)=>b.price_num-a.price_num);
+  if(sort==='rated')list.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  if(sort==='discount')list.sort((a,b)=>discount(b)-discount(a));
+  document.getElementById('grid').innerHTML=list.map(card).join('');
+  document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function toggleFav(i){const n=products[i].name;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];localStorage.setItem('lootFavs',JSON.stringify(favs));render();}
+function toggleSetup(i){const n=products[i].name;setup=setup.includes(n)?setup.filter(x=>x!==n):[...setup,n];localStorage.setItem('lootSetup',JSON.stringify(setup));render();setupUI();}
+function clearSetup(){setup=[];localStorage.setItem('lootSetup','[]');render();setupUI();}
+function setupUI(){
+  const items=products.filter(p=>setup.includes(p.name));
+  const total=items.reduce((s,p)=>s+p.price_num,0);
+  document.getElementById('setupList').innerHTML=items.length?items.map(p=>`• ${p.name} — <strong style="color:var(--gold)">${p.price}</strong>`).join('<br>'):'Nenhum item escolhido ainda.';
+  const bar=document.getElementById('setupBar');
+  bar.style.display=items.length?'flex':'none';
+  document.getElementById('setupTotal').textContent=`Meu setup: ${items.length} ${items.length>1?'itens':'item'} · ${money(total)}`;
+}
+function share(i){const p=products[i];const t=encodeURIComponent(`Olha esse achado geek: ${p.name} por ${p.price} 👉 ${p.link}`);window.open('https://wa.me/?text='+t,'_blank');}
+function quiz(kind){
+  let list=[];
+  if(kind==='setup')list=products.filter(p=>p.category==='Setup');
+  if(kind==='quarto')list=products.filter(p=>p.category==='Quarto geek'||p.category==='Luminárias');
+  if(kind==='barato')list=[...products].sort((a,b)=>a.price_num-b.price_num);
+  if(kind==='presente')list=[...products].sort((a,b)=>(b.reviews||0)-(a.reviews||0));
+  document.getElementById('quizResult').innerHTML=list.slice(0,3).map(card).join('');
+}
+function openDlg(i){
+  const p=products[i],d=discount(p),dlg=document.getElementById('dlg');
+  dlg.innerHTML=`<button class="close" onclick="document.getElementById('dlg').close()">✕</button>
+  <img src="${p.image}" alt="${p.name}"><div class="body">
+  <span class="cat">${p.category}</span><span class="name" style="font-size:1.25rem">${p.name}</span>
+  ${p.rating?`<span class="rate">★ ${String(p.rating).replace('.',',')} · ${p.reviews} avaliações na Shopee</span>`:''}
+  <span class="price">${p.old_price?`<span class="old">${money(p.old_price)}</span>`:''}${p.price}${d?` <span style="color:var(--pink)">(-${d}%)</span>`:''}</span>
+  <p style="color:var(--muted);font-size:.9rem">Preço conferido em ${p.date.split('-').reverse().join('/')} e pode mudar na loja. Link de afiliado #publi.</p>
+  <div class="row"><a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>
+  <button class="btn share" onclick="share(${i})">↗</button></div></div>`;
+  dlg.showModal();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
