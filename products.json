@@ -1,12 +1,24 @@
 [
   {
+    "category": "Quarto geek",
+    "date": "2026-12-16",
+    "image": "img/quadros-one-piece-wanted.jpg",
+    "link": "https://s.shopee.com.br/5LEIr6wAV1",
+    "name": "Kit 5 quadros decorativos One Piece 15x20 (WANTED)",
+    "price": "R$ 25,90",
+    "tag": "NOVO",
+    "price_num": 25.9,
+    "old_price": 36.9,
+    "rating": 4.9,
+    "reviews": 1700
+  },
+  {
     "category": "Setup",
     "date": "2026-12-15",
     "image": "img/suporte-headset-rgb.jpg",
     "link": "https://s.shopee.com.br/3B9mg8fvza",
     "name": "Suporte de headset gamer RGB com hub USB 3.0",
     "price": "R$ 104,50 no Pix c/ cupom",
-    "tag": "NOVO",
     "price_num": 104.5,
     "rating": 4.9,
     "reviews": 268
