@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot Pet | Achados para o seu pet</title>
+<meta name="description" content="Achados pet do Shih Tzu dramático: um produto novo todo dia, com link de afiliado.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loot Pet | Achados para o seu pet">
+<meta property="og:description" content="Os produtos que o Shih Tzu dramático divulga no TikTok, com link direto.">
+<meta property="og:url" content="https://lootdacasa.com.br/pets/">
+<meta property="og:image" content="https://lootdacasa.com.br/img/logo.jpg">
+<link rel="icon" href="https://lootdacasa.com.br/img/logo.jpg">
+<style>body{font-family:system-ui,sans-serif;background:#2A0A4A;color:#fff;margin:0;padding:24px}header{text-align:center}h1{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1000px;margin:24px auto}.card{background:rgba(255,255,255,.06);border:1px solid rgba(0,229,255,.35);border-radius:20px;padding:16px;text-align:center}.card img{width:100%;border-radius:14px}.price{font-size:1.2rem;font-weight:700;color:#FFC53D}a.buy{display:inline-block;background:#FFC53D;color:#2A0A4A;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;margin-top:10px}a{color:#00E5FF}footer{text-align:center;opacity:.8}</style>
+</head>
+<body>
+<header>
+<p>🐶 #publi · links de afiliado</p>
+<h1>Loot Pet</h1>
+<p>Os achados que o Shih Tzu dramático divulga no TikTok <a href="https://www.tiktok.com/@bodegalopante">@bodegalopante</a>. Um produto novo todo dia.</p>
+</header>
+<main class="grid" id="grid"></main>
+<footer><p>Preços conferidos na data de cada achado, podem mudar. <a href="https://lootdacasa.com.br/">Todos os achados geek no Loot da Casa</a></p></footer>
+<script>
+fetch('../pets.json').then(r=>r.json()).then(items=>{
+  const g=document.getElementById('grid');
+  if(!items.length){g.innerHTML='<p style="text-align:center">O primeiro achado pet chega hoje. Volta mais tarde 🐶</p>';return;}
+  g.innerHTML=items.map(p=>`<article class="card"><img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><p class="price">${p.price}</p><p>${p.date_label||''}</p><a class="buy" href="${p.link}" rel="sponsored nofollow">Ver na Shopee</a></article>`).join('');
+});
+</script>
+</body>
+</html>
