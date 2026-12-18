@@ -1,12 +1,23 @@
 [
   {
+    "category": "Presentes",
+    "date": "2026-12-18",
+    "image": "img/caneca-homem-aranha-3d.jpg",
+    "link": "https://s.shopee.com.br/8fUo0mu02d",
+    "name": "Caneca Homem-Aranha 3D Oficial Marvel 400ml",
+    "price": "R$ 79,90",
+    "tag": "NOVO",
+    "price_num": 79.9,
+    "rating": 4.9,
+    "reviews": 619
+  },
+  {
     "category": "Quarto geek",
     "date": "2026-12-16",
     "image": "img/quadros-one-piece-wanted.jpg",
     "link": "https://s.shopee.com.br/5LEIr6wAV1",
     "name": "Kit 5 quadros decorativos One Piece 15x20 (WANTED)",
     "price": "R$ 25,90",
-    "tag": "NOVO",
     "price_num": 25.9,
     "old_price": 36.9,
     "rating": 4.9,
