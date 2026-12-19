@@ -1,12 +1,24 @@
 [
   {
+    "category": "Setup",
+    "date": "2026-12-19",
+    "image": "img/relogio-pixel-led.jpg",
+    "link": "https://s.shopee.com.br/40j038Xo7X",
+    "name": "Relógio despertador pixel LED com expressões",
+    "price": "R$ 113,05 no Pix",
+    "tag": "NOVO",
+    "price_num": 113.05,
+    "old_price": 119.0,
+    "rating": 4.9,
+    "reviews": 149
+  },
+  {
     "category": "Presentes",
     "date": "2026-12-18",
     "image": "img/caneca-homem-aranha-3d.jpg",
     "link": "https://s.shopee.com.br/8fUo0mu02d",
     "name": "Caneca Homem-Aranha 3D Oficial Marvel 400ml",
     "price": "R$ 79,90",
-    "tag": "NOVO",
     "price_num": 79.9,
     "rating": 4.9,
     "reviews": 619
