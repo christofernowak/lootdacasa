@@ -1,12 +1,24 @@
 [
   {
+    "category": "Quarto geek",
+    "date": "2026-12-21",
+    "image": "img/quadros-jujutsu-kaisen.jpg",
+    "link": "https://s.shopee.com.br/1W1iGHibBM",
+    "name": "Kit 3 quadros Jujutsu Kaisen (Gojo, Toji e Sukuna) 20x30 MDF",
+    "price": "R$ 27,99",
+    "tag": "NOVO",
+    "price_num": 27.99,
+    "old_price": 48.89,
+    "rating": 4.9,
+    "reviews": 395
+  },
+  {
     "category": "Setup",
     "date": "2026-12-19",
     "image": "img/relogio-pixel-led.jpg",
     "link": "https://s.shopee.com.br/40j038Xo7X",
     "name": "Relógio despertador pixel LED com expressões",
     "price": "R$ 113,05 no Pix",
-    "tag": "NOVO",
     "price_num": 113.05,
     "old_price": 119.0,
     "rating": 4.9,
