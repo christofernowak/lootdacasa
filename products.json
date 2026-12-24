@@ -1,12 +1,24 @@
 [
   {
     "category": "Luminárias",
+    "date": "2026-12-24",
+    "image": "img/luminaria-arvore-natal.jpg",
+    "link": "https://s.shopee.com.br/8poNmSHXDP",
+    "name": "Luminária de mesa árvore de Natal slim LED em acrílico",
+    "price": "R$ 65,97",
+    "tag": "NOVO",
+    "price_num": 65.97,
+    "old_price": 74.97,
+    "rating": 4.96,
+    "reviews": 961
+  },
+  {
+    "category": "Luminárias",
     "date": "2026-12-22",
     "image": "img/letreiro-neon-gamer.jpg",
     "link": "https://s.shopee.com.br/2VuH33MlOS",
     "name": "Letreiro Neon LED GAMER em acrílico cristal",
     "price": "R$ 60,50",
-    "tag": "NOVO",
     "price_num": 60.5,
     "old_price": 110.0,
     "rating": 4.9,
