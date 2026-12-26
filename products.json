@@ -1,12 +1,24 @@
 [
   {
+    "category": "Setup",
+    "date": "2026-12-26",
+    "image": "img/suporte-monitor-zinnia.jpg",
+    "link": "https://s.shopee.com.br/1qegdM0igc",
+    "name": "Suporte articulado de monitor Zinnia Nimbo 110 (pistão a gás)",
+    "price": "R$ 104,41 no Pix",
+    "tag": "NOVO",
+    "price_num": 104.41,
+    "old_price": 395.28,
+    "rating": 4.9,
+    "reviews": 27900
+  },
+  {
     "category": "Luminárias",
     "date": "2026-12-24",
     "image": "img/luminaria-arvore-natal.jpg",
     "link": "https://s.shopee.com.br/8poNmSHXDP",
     "name": "Luminária de mesa árvore de Natal slim LED em acrílico",
     "price": "R$ 65,97",
-    "tag": "NOVO",
     "price_num": 65.97,
     "old_price": 74.97,
     "rating": 4.96,
