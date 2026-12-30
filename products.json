@@ -1,12 +1,24 @@
 [
   {
     "category": "Setup",
+    "date": "2026-12-30",
+    "image": "img/caixa-organizadora-cabos.jpg",
+    "link": "https://s.shopee.com.br/2qXKCu3uWD",
+    "name": "Caixa Organizadora Esconde Fios Porta Cabos Régua de Energia c/ Suporte Celular",
+    "price": "R$ 58,99",
+    "tag": "NOVO",
+    "price_num": 58.99,
+    "old_price": 78.9,
+    "rating": 4.88,
+    "reviews": 111
+  },
+  {
+    "category": "Setup",
     "date": "2026-12-28",
     "image": "img/barra-luz-monitor.jpg",
     "link": "https://s.shopee.com.br/6AnizFd8y7",
     "name": "Barra de luz LED para monitor 50cm TB-30SG (3 cores, USB)",
     "price": "R$ 69,99",
-    "tag": "NOVO",
     "price_num": 69.99,
     "old_price": 110.0,
     "rating": 4.9,
