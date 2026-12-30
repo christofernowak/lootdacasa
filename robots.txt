@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lootdacasa.com.br/sitemap.xml

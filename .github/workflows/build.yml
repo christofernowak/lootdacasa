@@ -1,0 +1,45 @@
+name: Atualizar vitrine e SEO
+
+# Roda depois que a automação publica um achado ou uma coleção.
+# Gera collections.json, miniaturas (img/t), o HTML pronto da home e o sitemap.xml.
+on:
+  push:
+    branches: [main]
+    paths:
+      - products.json
+      - pets.json
+      - index.html
+      - 'p/**'
+      - 'img/**'
+      - 'tools/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-vitrine
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/build.py
+      - name: Salvar o que mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add collections.json index.html sitemap.xml img/t
+          if git diff --cached --quiet; then echo "Nada mudou"; exit 0; fi
+          git commit -m "Atualiza vitrine, coleções e sitemap"
+          git pull --rebase origin main
+          git push origin HEAD:main
