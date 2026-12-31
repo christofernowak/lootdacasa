@@ -160,7 +160,10 @@ def ld(P, C):
     for i, p in enumerate(P, 1):
         stem = Path(p["image"]).stem
         prod = {"@type": "Product", "name": p["name"], "image": f'{SITE}/{p["image"]}', "category": p["category"],
-                "offers": {"@type": "Offer", "price": f'{float(p.get("price_num") or 0):.2f}', "priceCurrency": "BRL", "url": p.get("link")}}
+                "description": f'Achado geek selecionado pelo @lootdacasa: {p["name"]}. Preço conferido em {p.get("date") or "data do post"}; a venda é feita pela Shopee, pelo link de afiliado.',
+                "offers": {"@type": "Offer", "price": f'{float(p.get("price_num") or 0):.2f}', "priceCurrency": "BRL", "url": p.get("link"),
+                           "availability": "https://schema.org/InStock",
+                           "seller": {"@type": "Organization", "name": "Shopee"}}}
         if stem in pages:
             prod["url"] = f"{SITE}/p/{stem}.html"
         items.append({"@type": "ListItem", "position": i, "item": prod})
